@@ -7,7 +7,8 @@ export const metadata = {
 };
 async function Loader() {
   const rows = await sql`
-    SELECT a.id, a.name, a.slug, a.category, a.domain, a.price_usd, a.price_inr,
+  SELECT a.id, a.name, a.slug, a.category, a.domain, a.popular_rank, a.price_usd, a.price_inr,
+    
       COUNT(alt.id)::int AS alt_count
     FROM apps a
     LEFT JOIN alternatives alt ON alt.app_id = a.id
@@ -20,6 +21,7 @@ async function Loader() {
     slug: r.slug as string,
     category: r.category as string,
     domain: (r.domain as string | null) ?? null,
+    popularRank: r.popular_rank == null ? null : Number(r.popular_rank),
     usd: r.price_usd == null ? null : Number(r.price_usd),
     inr: r.price_inr == null ? null : Number(r.price_inr),
     count: r.alt_count as number,

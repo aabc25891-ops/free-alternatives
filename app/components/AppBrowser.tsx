@@ -14,6 +14,7 @@ export type AppCard = {
   usd: number | null;
   inr: number | null;
   count: number;
+  popularRank: number | null;
 };
 
 const POPULAR = ["Photoshop", "Notion", "Canva", "Premiere"];
@@ -30,6 +31,35 @@ function rank(a: AppCard, term: string) {
 
 const plural = (n: number) =>
   `${n} free alternative${n === 1 ? "" : "s"}`;
+
+function AppTile({ a }: { a: AppCard }) {
+  return (
+    <Link href={`/alternatives/${a.slug}`} className="card lift block">
+      <div className="flex items-center justify-between gap-2">
+        <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
+          {a.category}
+        </span>
+        <span className="text-sm text-slate-600">
+          {a.usd != null && a.inr != null ? (
+            <>
+              <Price usd={a.usd} inr={a.inr} />/mo
+            </>
+          ) : (
+            "One-time price"
+          )}
+        </span>
+      </div>
+      <div className="mt-4 flex items-center gap-3">
+        <Logo domain={a.domain} name={a.name} size={40} />
+        <div className="text-lg font-bold">{a.name}</div>
+      </div>
+      <div className="mt-1 text-sm text-slate-600">{plural(a.count)}</div>
+      <div className="mt-4 text-sm font-bold text-green-700">
+        See alternatives →
+      </div>
+    </Link>
+  );
+}
 
 export default function AppBrowser({ apps }: { apps: AppCard[] }) {
   const router = useRouter();
@@ -48,6 +78,13 @@ export default function AppBrowser({ apps }: { apps: AppCard[] }) {
         .map((x) => x.a)
     : [];
   const showList = open && term !== "";
+
+  const popular = term
+    ? []
+    : apps
+        .filter((a) => a.popularRank !== null)
+        .sort((x, y) => (x.popularRank ?? 0) - (y.popularRank ?? 0));
+  const rest = term ? shown : apps.filter((a) => a.popularRank === null);
 
   const go = (a: AppCard) => {
     setOpen(false);
@@ -80,7 +117,8 @@ export default function AppBrowser({ apps }: { apps: AppCard[] }) {
           Find the free one.
         </h1>
         <p className="mt-4 text-lg text-slate-600">
-          Community-verified free and open-source alternatives to any paid app.
+          Free and open-source alternatives to paid apps, with community votes
+          on whether they&apos;re still free.
         </p>
 
         {showList && (
@@ -107,7 +145,7 @@ export default function AppBrowser({ apps }: { apps: AppCard[] }) {
             }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
-            placeholder="Search Photoshop, Notion, Canva..."
+            placeholder="Search Photoshop, Notion, Cursor..."
             className="min-h-[52px] w-full rounded-xl border border-slate-300 bg-white pl-5 pr-12 text-base outline-none focus:border-green-700"
           />
           {q && (
@@ -153,9 +191,6 @@ export default function AppBrowser({ apps }: { apps: AppCard[] }) {
                         <span className="block text-xs text-slate-500">{a.category}</span>
                       </span>
                     </span>
-                    
-                    
-                    
                     <span className="whitespace-nowrap rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
                       {plural(a.count)}
                     </span>
@@ -167,7 +202,7 @@ export default function AppBrowser({ apps }: { apps: AppCard[] }) {
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-slate-600">
-          <span>Popular:</span>
+          <span>Try:</span>
           {POPULAR.map((p) => (
             <button
               key={p}
@@ -184,53 +219,42 @@ export default function AppBrowser({ apps }: { apps: AppCard[] }) {
         </div>
       </div>
 
-      <div className="mt-12 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-2xl font-bold">
-          {term ? `Results for "${q.trim()}"` : "Popular paid apps"}
-        </h2>
-        <span className="text-sm text-slate-600">
-          No sign-up needed. Votes come from real users.
-        </span>
-      </div>
-
-      {shown.length === 0 && (
-        <div className="card mt-4 text-slate-600">
-          No apps match that search yet. Try another name.
-        </div>
+      {popular.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">Popular picks</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            AI tools and everyday apps that people want to replace most.
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {popular.map((a) => (
+              <AppTile key={a.id} a={a} />
+            ))}
+          </div>
+        </section>
       )}
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((a) => (
-          <Link
-            key={a.id}
-            href={`/alternatives/${a.slug}`}
-            className="card lift block"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
-                {a.category}
-              </span>
-              <span className="text-sm text-slate-600">
-                {a.usd != null && a.inr != null ? (
-                  <>
-                    <Price usd={a.usd} inr={a.inr} />/mo
-                  </>
-                ) : (
-                  "One-time price"
-                )}
-              </span>
-            </div>
-            <div className="mt-4 flex items-center gap-3">
-              <Logo domain={a.domain} name={a.name} size={40} />
-              <div className="text-lg font-bold">{a.name}</div>
-            </div>
-            <div className="mt-1 text-sm text-slate-600">{plural(a.count)}</div>
-            <div className="mt-4 text-sm font-bold text-green-700">
-              See alternatives →
-            </div>
-          </Link>
-        ))}
-      </div>
+      <section className="mt-12">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl font-bold">
+            {term ? `Results for "${q.trim()}"` : "All apps"}
+          </h2>
+          <span className="text-sm text-slate-600">
+            No sign-up needed.
+          </span>
+        </div>
+
+        {rest.length === 0 && (
+          <div className="card mt-4 text-slate-600">
+            No apps match that search yet. Try another name.
+          </div>
+        )}
+
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((a) => (
+            <AppTile key={a.id} a={a} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
