@@ -32,7 +32,7 @@ function rank(a: AppCard, term: string) {
 const plural = (n: number) =>
   `${n} free alternative${n === 1 ? "" : "s"}`;
 
-function AppTile({ a }: { a: AppCard }) {
+export function AppTile({ a }: { a: AppCard }) {
   return (
     <Link href={`/alternatives/${a.slug}`} className="card lift block">
       <div className="flex items-center justify-between gap-2">

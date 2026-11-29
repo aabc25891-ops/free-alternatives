@@ -16,6 +16,7 @@ export default function Header() {
         </Link>
         <nav className="flex flex-wrap items-center gap-2">
           <Link href="/" className="pill">Browse</Link>
+          <Link href="/categories" className="pill">Categories</Link>
           <Link href="/calculator" className="pill">Savings calculator</Link>
           <div className={showPicker ? "relative" : "hidden"}>
             <button
