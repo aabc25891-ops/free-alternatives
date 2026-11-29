@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CURRENCIES, type Code } from "@/lib/currency";
 import { useCurrency } from "./CurrencyProvider";
+import Image from "next/image";
 
 export default function Header() {
   const { code, setCode, showPicker } = useCurrency();
@@ -11,9 +12,15 @@ export default function Header() {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
-        <Link href="/" className="text-xl font-extrabold">
-          Ditch<span className="text-green-700">Paid</span>
+        <Link href="/" className="flex items-center gap-2 text-xl font-extrabold">
+          <Image src="/logo.jpeg" alt="" width={38} height={28} priority />
+          <span>
+            Ditch<span className="text-green-700">Paid</span>
+          </span>
         </Link>
+       
+       
+       
         <nav className="flex flex-wrap items-center gap-2">
           <Link href="/" className="pill">Browse</Link>
           <Link href="/categories" className="pill">Categories</Link>
