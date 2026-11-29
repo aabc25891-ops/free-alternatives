@@ -6,6 +6,9 @@ import AppBrowser, {
 } from "./components/AppBrowser";
 
 export const metadata = {
+  title: { absolute: "DitchPaid: Free Alternatives to Paid Software" },
+  description:
+    "Find free and open-source alternatives to 40+ paid apps like Photoshop, Notion, Cursor and Zoom. Vote on whether they're still free, and see what you could save each year.",
   alternates: { canonical: "/" },
 };
 

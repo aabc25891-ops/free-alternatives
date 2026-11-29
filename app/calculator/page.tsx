@@ -3,9 +3,10 @@ import { sql } from "@/lib/db";
 import Calculator, { type CalcApp } from "@/app/components/Calculator";
 export const metadata = {
   title: "Subscription savings calculator",
+  description:
+    "Tick the paid apps you use and see how much you could save each year by switching to free alternatives.",
   alternates: { canonical: "/calculator" },
 };
-
 async function Loader() {
   const rows = await sql`
   SELECT id, name, category, domain, price_usd, price_inr FROM apps

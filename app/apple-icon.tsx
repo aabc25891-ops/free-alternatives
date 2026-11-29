@@ -1,0 +1,43 @@
+import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+export const size = { width: 180, height: 180 };
+export const contentType = "image/png";
+
+async function loadLogo() {
+  for (const [file, mime] of [
+    ["logo.png", "image/png"],
+    ["logo.jpeg", "image/jpeg"],
+  ]) {
+    try {
+      const data = await readFile(join(process.cwd(), "public", file));
+      return `data:${mime};base64,${data.toString("base64")}`;
+    } catch {}
+  }
+  return null;
+}
+
+export default async function AppleIcon() {
+  const logo = await loadLogo();
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#ffffff",
+        }}
+      >
+        {logo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logo} width={126} height={94} alt="" />
+        )}
+      </div>
+    ),
+    size
+  );
+}
