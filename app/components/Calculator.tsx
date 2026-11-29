@@ -49,6 +49,35 @@ export default function Calculator({ apps }: { apps: CalcApp[] }) {
 
   return (
     <div>
+      <div className="sticky top-2 z-10 mt-5 flex items-center justify-between gap-4 rounded-2xl bg-green-700 px-5 py-3 text-white shadow-lg">
+        <div>
+          <div className="text-xs">You could save</div>
+          <div
+            key={yearlyText}
+            className="pulse text-3xl font-extrabold leading-tight sm:text-4xl"
+          >
+            {yearlyText}
+          </div>
+          <div className="text-xs">
+            {picked.length === 0 ? "Tap the apps you pay for" : "per year"}
+          </div>
+        </div>
+        <div className="text-right">
+          <div className="text-xs">per month</div>
+          <div className="text-xl font-bold">{monthlyText}</div>
+        </div>
+      </div>
+
+      {monthly > 0 && (
+        <div className="mt-3 flex flex-wrap justify-center gap-3">
+          <button className="btn-ghost" onClick={() => share("whatsapp")}>
+            Share on WhatsApp
+          </button>
+          <button className="btn-ghost" onClick={() => share("x")}>
+            Share on X
+          </button>
+        </div>
+      )}
       <div className="relative mt-5">
         <input
           aria-label="Search paid apps"
@@ -108,24 +137,8 @@ export default function Calculator({ apps }: { apps: CalcApp[] }) {
         })}
       </div>
 
-      <div className="mt-6 rounded-2xl bg-green-700 p-7 text-center text-white">
-        <div className="text-sm">You could save</div>
-        <div key={yearlyText} className="pulse text-5xl font-extrabold leading-tight sm:text-6xl">
-          {yearlyText}
-        </div>
-        <div className="text-sm">per year · {monthlyText} per month</div>
-      </div>
-
-      {monthly > 0 && (
-        <div className="mt-4 flex flex-wrap justify-center gap-3">
-          <button className="btn-ghost" onClick={() => share("whatsapp")}>
-            Share on WhatsApp
-          </button>
-          <button className="btn-ghost" onClick={() => share("x")}>
-            Share on X
-          </button>
-        </div>
-      )}
+    
+      
     </div>
   );
 }
