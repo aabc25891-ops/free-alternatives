@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Price } from "./CurrencyProvider";
-import Logo from "./Logo";
+import Logo, { domainFromUrl } from "./Logo";
 
 export type AppCard = {
   id: number;
@@ -16,7 +16,13 @@ export type AppCard = {
   count: number;
   popularRank: number | null;
 };
-
+export type NewTool = {
+  id: number;
+  name: string;
+  url: string;
+  app: string;
+  slug: string;
+};
 const POPULAR = ["Photoshop", "Notion", "Canva", "Premiere"];
 
 // Lower number = better match. -1 = no match.
@@ -61,7 +67,17 @@ export function AppTile({ a }: { a: AppCard }) {
   );
 }
 
-export default function AppBrowser({ apps }: { apps: AppCard[] }) {
+export default function AppBrowser({
+  apps,
+  lastUpdated,
+  newCount,
+  newTools,
+}: {
+  apps: AppCard[];
+  lastUpdated: string | null;
+  newCount: number;
+  newTools: NewTool[];
+}) {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -218,9 +234,17 @@ export default function AppBrowser({ apps }: { apps: AppCard[] }) {
           ))}
         </div>
       </div>
+      {lastUpdated && (
+        <p className="mt-8 text-center text-sm text-slate-600">
+          <span className="mr-2 inline-block h-2 w-2 rounded-full bg-green-600 align-middle" />
+          Last updated {lastUpdated}
+          {newCount > 0 &&
+            ` · ${newCount} new free ${newCount === 1 ? "tool" : "tools"} this week`}
+        </p>
+      )}
 
       {popular.length > 0 && (
-        <section className="mt-12">
+        <section className="mt-8">
           <h2 className="text-2xl font-bold">Popular picks</h2>
           <p className="mt-1 text-sm text-slate-600">
             AI tools and everyday apps that people want to replace most.
@@ -232,6 +256,48 @@ export default function AppBrowser({ apps }: { apps: AppCard[] }) {
           </div>
         </section>
       )}
+      {term === "" && newTools.length > 0 && (                                       
+        <section className="mt-12">                                                   
+          <h2 className="text-2xl font-bold">New this week</h2>                      
+          <p className="mt-1 text-sm text-slate-600">                                
+            Fresh free tools we just added.                                          
+          </p>                                                                       
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {newTools.map((t) => (                                                   
+              <Link                                                                  
+                key={t.id}                                                           
+                href={`/alternatives/${t.slug}`}                                     
+                className="card lift flex items-center gap-4"                        
+              >                                                                      
+                <Logo domain={domainFromUrl(t.url)} name={t.name} size={44} />       
+                <div className="min-w-0">                                            
+                  <div className="truncate font-bold">{t.name}</div>                 
+                  <div className="text-sm text-slate-600">                           
+                    Free alternative to {t.app}                                      
+                  </div>                                                             
+                </div>                                                               
+              </Link>                                                                
+            ))}                                                                      
+          </div>                                                                     
+        </section>                                                                   
+      )}                                                                             
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      
 
       <section className="mt-12">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
