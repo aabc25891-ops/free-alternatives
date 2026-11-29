@@ -11,7 +11,8 @@ export default function Header() {
 
   return (
     <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
+     <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-3"> 
+      
         <Link href="/" className="flex items-center gap-2 text-xl font-extrabold">
           <Image src="/logo.jpeg" alt="" width={38} height={28} priority />
           <span>
@@ -24,7 +25,11 @@ export default function Header() {
         <nav className="flex flex-wrap items-center gap-2">
           <Link href="/" className="pill">Browse</Link>
           <Link href="/categories" className="pill">Categories</Link>
-          <Link href="/calculator" className="pill">Savings calculator</Link>
+          <Link href="/calculator" className="pill">
+            <span className="sm:hidden">Calculator</span>
+            <span className="hidden sm:inline">Savings calculator</span>
+          </Link>
+          
           <div className={showPicker ? "relative" : "hidden"}>
             <button
               className="pill"

@@ -125,14 +125,14 @@ export default function AppBrowser({
   };
 
   return (
-    <div className="enter mx-auto max-w-6xl px-5 pb-16 pt-14">
+    <div className="enter mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-5 sm:pt-14">
       <div className="mx-auto max-w-3xl text-center">
-        <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+        <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-6xl">
           Stop paying for software.
           <br />
           Find the free one.
         </h1>
-        <p className="mt-4 text-lg text-slate-600">
+        <p className="mt-3 text-base text-slate-600 sm:mt-4 sm:text-lg">
           Free and open-source alternatives to paid apps, with community votes
           on whether they&apos;re still free.
         </p>
@@ -146,7 +146,7 @@ export default function AppBrowser({
           />
         )}
 
-        <div className="relative z-20 mt-7">
+        <div className="relative z-20 mt-5 sm:mt-7">
           <input
             role="combobox"
             aria-expanded={showList}
@@ -235,7 +235,7 @@ export default function AppBrowser({
         </div>
       </div>
       {lastUpdated && (
-        <p className="mt-8 text-center text-sm text-slate-600">
+        <p className="mt-5 text-center text-sm text-slate-600 sm:mt-8">
           <span className="mr-2 inline-block h-2 w-2 rounded-full bg-green-600 align-middle" />
           Last updated {lastUpdated}
           {newCount > 0 &&
