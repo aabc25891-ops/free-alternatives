@@ -84,6 +84,15 @@ async function Content({ params }: Props) {
         )}
       </p>
       <AlternativeList alts={alts} slug={slug} />
+      <div className="card mt-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <div className="font-bold">
+            Know another free alternative to {app.name as string}?
+          </div>
+          <p className="text-sm text-slate-600">Send it in and we&apos;ll review it.</p>
+        </div>
+        <Link href="/submit" className="btn-go">Submit a tool</Link>
+      </div>
     </div>
   );
 }

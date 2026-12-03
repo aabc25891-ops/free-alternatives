@@ -29,6 +29,9 @@ export default function Header() {
             <span className="sm:hidden">Calculator</span>
             <span className="hidden sm:inline">Savings calculator</span>
           </Link>
+          <Link href="/submit" className="pill pill-on hidden sm:inline-flex">
+            Submit a tool
+          </Link>
           
           <div className={showPicker ? "relative" : "hidden"}>
             <button

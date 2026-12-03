@@ -6,6 +6,7 @@ import Header from "./components/Header";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 const inter = Inter({ subsets: ["latin"] });
+import Link from "next/link";
 
 
 
@@ -50,15 +51,32 @@ export default function RootLayout({
           <Header />
           {children}
           <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-            <a
-              href="https://logo.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              Logos provided by Logo.dev
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <Link href="/submit" className="font-semibold text-green-700 underline">
+                Submit a tool
+              </Link>
+              <Link href="/categories" className="underline">Categories</Link>
+              <Link href="/calculator" className="underline">Savings calculator</Link>
+              <a
+                href="https://logo.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                Logos provided by Logo.dev
+              </a>
+            </div>
           </footer>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
         </CurrencyProvider>
         <Analytics />
       </body>

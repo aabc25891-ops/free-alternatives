@@ -256,7 +256,27 @@ export default function AppBrowser({
           </div>
         </section>
       )}
-      {term === "" && newTools.length > 0 && (                                       
+     
+        {term === "" && (
+        <section className="mt-12">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-green-700 p-6 text-white sm:flex-row sm:items-center">
+            <div>
+              <div className="text-xl font-bold">Made a free tool? Launch it here.</div>
+              <p className="mt-1 text-sm text-green-50">
+                Send it in for review. No sign-up needed.
+              </p>
+            </div>
+            <Link
+              href="/submit"
+              className="inline-flex min-h-11 items-center rounded-xl bg-white px-5 font-bold text-green-800"
+            >
+              Submit your tool
+            </Link>
+          </div>
+        </section>
+         
+      )}
+      {term === "" && newTools.length > 0 && (                                      
         <section className="mt-12">                                                   
           <h2 className="text-2xl font-bold">New this week</h2>                      
           <p className="mt-1 text-sm text-slate-600">                                
