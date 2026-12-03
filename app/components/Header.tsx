@@ -48,7 +48,7 @@ export default function Header() {
             <span className="sm:hidden">Calculator</span>
             <span className="hidden sm:inline">Savings calculator</span>
           </Link>
-          <Link href="/submit"onClick={() => setMenu(false)} className="pill pill-on">
+          <Link href="/submit"onClick={() => setMenu(false)} className="inline-flex min-h-11 items-center justify-center rounded-lg border-[1.5px] border-slate-900 bg-transparent px-5 text-[15px] font-semibold text-slate-900 transition hover:bg-slate-900 hover:text-white active:scale-[0.98]">
             Submit a tool
           </Link>
           
