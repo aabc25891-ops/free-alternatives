@@ -11,7 +11,7 @@ import Link from "next/link";
 
 
 export const metadata: Metadata = {
-  openGraph: { siteName: SITE_NAME, type: "website" },
+  openGraph: { siteName: SITE_NAME, type: "website", title: `${SITE_NAME}: Free Alternatives to Paid Software`, description: "Find free and open-source alternatives to paid apps like Photoshop, Notion and Cursor. Compare prices and see what stays free." },
   twitter: { card: "summary_large_image" },
   
   metadataBase: new URL(SITE_URL),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   
   
   description:
-    "Find free and open-source alternatives to paid apps. See what you can save every year.",
+    "Find free and open-source alternatives to paid apps like Photoshop, Notion and Cursor. Compare prices, see what stays free and save every year.",
   verification: { google: ["1A-zESw98vZgifMEoRNZmFXdXsONgytiYE5Qr2D4lHs", "xlV4qAqmxdpv4f406UtGebhNXCRcSVKaozJ9I2-sCg4"] },  
 };
 
