@@ -14,10 +14,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rows = await sql`SELECT name FROM apps WHERE slug = ${slug}`;
   if (rows.length === 0) return { title: "App not found" };
   const name = rows[0].name as string;
+  const alts = await sql`
+    SELECT alt.name, COUNT(*) OVER()::int AS total
+    FROM alternatives alt
+    JOIN apps a ON a.id = alt.app_id
+    WHERE a.slug = ${slug}
+    ORDER BY alt.id
+    LIMIT 3`;
+  const total = alts.length > 0 ? Number(alts[0].total) : 0;
+  const top = alts.map((x) => x.name as string).join(", ");
+  const title =
+    total > 0
+      ? `${total} Free ${total === 1 ? "Alternative" : "Alternatives"} to ${name} (2026)`
+      : `Free alternatives to ${name}`;
+  const description = (
+    total > 0
+      ? `${total} free and open-source alternatives to ${name}, including ${top}. See what stays free, which platforms they run on, and community votes.`
+      : `Community-verified free and open-source alternatives to ${name}. See what you can save.`
+  ).slice(0, 158);
   return {
-    title: `Free alternatives to ${name}`,
-    description: `Community-verified free and open-source alternatives to ${name}. See what you can save every year.`,
+    title,
+    description,
     alternates: { canonical: `/alternatives/${slug}` },
+    openGraph: {
+      title,
+      description,
+      url: `/alternatives/${slug}`,
+      siteName: "DitchPaid",
+      type: "website",
+    },
   };
 }
 
