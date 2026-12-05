@@ -62,13 +62,37 @@ async function Loader() {
         timeZone: "UTC",
       })
     : null;
-
+  const toolRows = await sql`
+    SELECT alt.name,
+      MIN(alt.url) AS url,
+      COUNT(DISTINCT alt.app_id)::int AS replaces,
+      (ARRAY_AGG(a.slug ORDER BY a.popular_rank NULLS LAST))[1] AS slug,
+      (ARRAY_AGG(a.name ORDER BY a.popular_rank NULLS LAST))[1] AS app
+    FROM alternatives alt
+    JOIN apps a ON a.id = alt.app_id
+    GROUP BY alt.name
+    ORDER BY replaces DESC, MIN(a.popular_rank) NULLS LAST, alt.name
+    LIMIT 12`;
+  const tools = toolRows.map((r) => {
+    let domain = "";
+    try {
+      domain = new URL(r.url as string).hostname.replace(/^www\./, "");
+    } catch {}
+    return {
+      name: r.name as string,
+      domain,
+      slug: r.slug as string,
+      app: r.app as string,
+      replaces: Number(r.replaces),
+    };
+  });
   return (
     <AppBrowser
       apps={apps}
       lastUpdated={lastUpdated}
       newCount={stats[0].new_count as number}
       newTools={newTools}
+      tools={tools}
     />
   );
 }

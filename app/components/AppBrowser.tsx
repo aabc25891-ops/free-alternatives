@@ -72,11 +72,13 @@ export default function AppBrowser({
   lastUpdated,
   newCount,
   newTools,
+  tools,
 }: {
   apps: AppCard[];
   lastUpdated: string | null;
   newCount: number;
   newTools: NewTool[];
+  tools: { name: string; domain: string; slug: string; app: string; replaces: number }[];
 }) {
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -250,13 +252,40 @@ export default function AppBrowser({
             AI tools and everyday apps that people want to replace most.
           </p>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {popular.map((a) => (
+            {popular.slice(0, 5).map((a) => (
               <AppTile key={a.id} a={a} />
             ))}
           </div>
         </section>
       )}
-     
+
+     {term === "" && tools.length > 0 && (
+       <section className="mt-12">
+         <h2 className="text-2xl font-bold">Popular free tools</h2>
+         <p className="mt-1 text-sm text-slate-600">
+           The free tools people switch to most.
+         </p>
+         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+           {tools.map((t) => (
+             <Link
+               key={t.name}
+               href={`/alternatives/${t.slug}`}
+               className="flex min-h-16 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4"
+           >
+               <Logo domain={t.domain} name={t.name} size={36} />
+               <div className="min-w-0">
+                 <div className="font-bold">{t.name}</div>
+                 <div  className="truncate text-sm text-slate-600">
+                   {t.replaces > 1
+                     ? `Replaces ${t.app} and ${t.replaces - 1} more`
+                     : `Replaces ${t.app}`}
+                 </div>
+               </div>
+             </Link>
+           ))}
+         </div>
+       </section>
+   )}
 
       {term === "" && newTools.length > 0 && (                                      
         <section className="mt-12">                                                   
